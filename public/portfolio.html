@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معرض الأعمال (نماذج تجريبية) — أثر (Athar)</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link"><img src="/images/logo.svg" alt="شعار أثر Athar" width="160" height="42" style="height:42px;width:auto;"></a>
+      <nav class="nav-desktop" aria-label="التنقل الرئيسي">
+        <a href="/" class="nav-link">الرئيسية</a>
+        <a href="/services" class="nav-link">الخدمات والباقات</a>
+        <a href="/portfolio" class="nav-link">معرض الأعمال</a>
+        <a href="/order" class="nav-link">اطلب موقعك</a>
+        <a href="/track" class="nav-link">تتبع الطلب</a>
+        <a href="/faq" class="nav-link">الأسئلة الشائعة</a>
+        <a href="/contact" class="nav-link">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button"></button>
+        <a href="/order" class="btn btn-accent btn-sm">اطلب موقعك</a>
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav">
+    <a href="/" class="nav-link">الرئيسية</a>
+    <a href="/services" class="nav-link">الخدمات والباقات</a>
+    <a href="/portfolio" class="nav-link">معرض الأعمال</a>
+    <a href="/order" class="nav-link">اطلب موقعك</a>
+    <a href="/track" class="nav-link">تتبع الطلب</a>
+    <a href="/faq" class="nav-link">الأسئلة الشائعة</a>
+    <a href="/contact" class="nav-link">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">نماذج عرض تفاعلية — Demo</span>
+          <h1 class="section-title">معرض أعمال أثر (نماذج تجريبية)</h1>
+          <p class="section-subtitle">كل نموذج أدناه مصمم خصيصاً كـ <strong>نموذج تجريبي (Demo)</strong> لتوضيح شكل الموقع وتجربة الاستخدام قبل الطلب.</p>
+        </div>
+
+        <!-- 3D Gallery Stage -->
+        <div class="gallery-3d-wrapper">
+          <div id="gallery-3d-stage" class="gallery-3d-stage"></div>
+          <div class="gallery-controls">
+            <button id="gallery-prev" type="button" class="btn btn-outline btn-sm">السابق</button>
+            <button id="gallery-next" type="button" class="btn btn-outline btn-sm">التالي</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Cards Grid -->
+        <div id="portfolio-grid" class="grid-3" style="margin-top:2rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="demo-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="demo-modal-title">معاينة النموذج التجريبي</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="إغلاق">✕</button>
+      </div>
+      <div id="demo-modal-body"></div>
+    </div>
+  </div>
+
+  <a href="/order" class="floating-order-btn">✨ اطلب الآن</a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 أثر (Athar). جميع النماذج المعروضة للتوضيح (Demo).</span>
+        <a href="/order">اطلب موقعك الخاص</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" width="210" height="56" role="img" aria-label="شعار أثر - Athar">
+  <defs>
+    <linearGradient id="atharGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2F5D8A"/>
+      <stop offset="100%" stop-color="#4FA39A"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem: layered trace/ripple + window frame -->
+  <g transform="translate(154, 6)">
+    <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#atharGrad)"/>
+    <circle cx="24" cy="24" r="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="2"/>
+    <path d="M16 30 L24 14 L32 30" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="28" r="3.5" fill="#E9A15B"/>
+  </g>
+  <!-- Arabic + English Wordmark -->
+  <text x="142" y="29" text-anchor="end" font-family="Cairo, Tajawal, Arial, sans-serif" font-size="23" font-weight="800" fill="#2F5D8A">أثر</text>
+  <text x="142" y="45" text-anchor="end" font-family="Cairo, system-ui, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#4FA39A">ATHAR</text>
+</svg>

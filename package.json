@@ -1,0 +1,21 @@
+{
+  "name": "athar-web-studio",
+  "version": "1.0.0",
+  "description": "أثر (Athar) - خدمة تصميم وتطوير المواقع الإلكترونية",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test:stage2": "node tests/stage2.test.js",
+    "test:stage3": "node tests/stage3.test.js",
+    "test": "node tests/stage2.test.js && node tests/stage3.test.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^5.1.0",
+    "multer": "^2.0.1",
+    "sharp": "^0.34.1"
+  }
+}

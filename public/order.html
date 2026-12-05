@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اطلب موقعك — أثر (Athar)</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-link"><img src="/images/logo.svg" alt="شعار أثر Athar" width="160" height="42" style="height:42px;width:auto;"></a>
+      <nav class="nav-desktop" aria-label="التنقل الرئيسي">
+        <a href="/" class="nav-link">الرئيسية</a>
+        <a href="/services" class="nav-link">الخدمات والباقات</a>
+        <a href="/portfolio" class="nav-link">معرض الأعمال</a>
+        <a href="/order" class="nav-link">اطلب موقعك</a>
+        <a href="/track" class="nav-link">تتبع الطلب</a>
+        <a href="/faq" class="nav-link">الأسئلة الشائعة</a>
+        <a href="/contact" class="nav-link">تواصل معنا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button"></button>
+        <button id="nav-toggle" class="icon-btn nav-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav">
+    <a href="/" class="nav-link">الرئيسية</a>
+    <a href="/services" class="nav-link">الخدمات والباقات</a>
+    <a href="/portfolio" class="nav-link">معرض الأعمال</a>
+    <a href="/order" class="nav-link">اطلب موقعك</a>
+    <a href="/track" class="nav-link">تتبع الطلب</a>
+    <a href="/faq" class="nav-link">الأسئلة الشائعة</a>
+    <a href="/contact" class="nav-link">تواصل معنا</a>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">نموذج طلب موقع إلكتروني</span>
+          <h1 class="section-title">اطلب موقعك وخصّص ألوانه الآن</h1>
+          <p class="section-subtitle">اختر نوع نشاطك لتتغير الألوان والمعاينة فوراً، أو اختر ألوانك المفضلة بحرية.</p>
+        </div>
+
+        <div id="order-alert" hidden></div>
+
+        <!-- Success Box after submit -->
+        <div id="order-success-box" class="card" hidden style="max-width:680px;margin-inline:auto;text-align:center;">
+          <div class="card-icon" style="margin-inline:auto;">🎉</div>
+          <h2>تم استلام طلبك بنجاح!</h2>
+          <p style="margin-bottom:1.25rem;">احتفظ برقم الطلب التالي مع رقم الواتساب لمتابعة حالة التنفيذ في أي وقت:</p>
+          <div style="padding:1rem;border-radius:14px;background:var(--surface-alt);border:1px dashed var(--primary);margin-bottom:1.25rem;">
+            <div style="font-size:0.86rem;color:var(--text-muted);">رقم الطلب الفريد</div>
+            <strong id="created-order-code" dir="ltr" style="font-size:1.55rem;letter-spacing:1px;color:var(--primary);"></strong>
+          </div>
+          <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+            <button id="copy-order-code" type="button" class="btn btn-outline">نسخ رقم الطلب</button>
+            <a id="go-track-link" href="/track" class="btn btn-accent">تتبع حالة الطلب الآن</a>
+          </div>
+        </div>
+
+        <!-- Order Form + Live Preview -->
+        <div id="order-form-card" class="order-layout">
+          <form id="order-form" class="card form-grid" novalidate>
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="customer_name">الاسم الكامل *</label>
+                <input id="customer_name" name="customer_name" class="input" type="text" required maxlength="80" placeholder="مثال: أحمد محمود">
+                <span id="err_customer_name" class="error-msg"></span>
+              </div>
+
+              <div class="field">
+                <label for="whatsapp">رقم الواتساب *</label>
+                <input id="whatsapp" name="whatsapp" class="input" type="tel" dir="ltr" required placeholder="01012345678">
+                <span id="err_whatsapp" class="error-msg"></span>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="field">
+                <label for="business_type">نوع النشاط *</label>
+                <select id="business_type" name="business_type" class="input" required>
+                  <option value="photographer">مصور / مصمم / مستقل</option>
+                  <option value="teacher" selected>مدرس / مركز دروس</option>
+                  <option value="store">متجر إلكتروني</option>
+                  <option value="other">نشاط تجاري / مشروع آخر</option>
+                </select>
+                <span id="err_business_type" class="error-msg"></span>
+              </div>
+
+              <div class="field">
+                <label for="package_slug">الباقة المطلوبة *</label>
+                <select id="package_slug" name="package_slug" class="input" required>
+                  <option value="basic">الباقة الأساسية — يبدأ من 2,500 ج.م</option>
+                  <option value="standard">الباقة القياسية — يبدأ من 4,500 ج.م</option>
+                  <option value="store">باقة المتجر الإلكتروني — يبدأ من 7,500 ج.م</option>
+                </select>
+                <span id="err_package_slug" class="error-msg"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                <label>الألوان المفضلة لموقعك</label>
+                <button id="reset-palette-btn" type="button" class="btn btn-sm btn-outline">استعادة ألوان النشاط الافتراضية</button>
+              </div>
+              <div class="color-controls">
+                <div>
+                  <span class="hint">اللون الأساسي</span>
+                  <div class="color-input-wrap">
+                    <input id="color_primary" type="color" value="#2F5D8A" aria-label="اللون الأساسي">
+                    <span id="hex_primary" class="color-hex">#2F5D8A</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="hint">لون الأزرار (Accent)</span>
+                  <div class="color-input-wrap">
+                    <input id="color_accent" type="color" value="#E9A15B" aria-label="لون الأزرار">
+                    <span id="hex_accent" class="color-hex">#E9A15B</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="hint">اللون الثانوي</span>
+                  <div class="color-input-wrap">
+                    <input id="color_secondary" type="color" value="#4FA39A" aria-label="اللون الثانوي">
+                    <span id="hex_secondary" class="color-hex">#4FA39A</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="details">تفاصيل المشروع والصفحات المطلوبة *</label>
+              <textarea id="details" name="details" class="input" required maxlength="2000" placeholder="اكتب فكرة الموقع، الأقسام التي تحتاجها، أو أي روابط وأمثلة تحبها..."></textarea>
+              <span id="err_details" class="error-msg"></span>
+            </div>
+
+            <div class="field">
+              <label for="sample_file">رفع شعار أو صورة نموذجية (اختياري)</label>
+              <input id="sample_file" name="sample_file" class="input" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="hint">الصيغ المسموحة: PNG, JPG, WebP — الحد الأقصى للحجم 3 ميجابايت.</span>
+              <span id="err_sample_file" class="error-msg"></span>
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-lg">مراجعة ملخص الطلب</button>
+          </form>
+
+          <!-- Live Color Preview Panel -->
+          <aside class="card preview-card-sticky">
+            <h3 style="margin:0 0 0.4rem;">معاينة فورية لألوان موقعك</h3>
+            <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.9rem;">تتحدث المعاينة تلقائياً عند تغيير نوع النشاط أو الألوان، مع ضبط تباين النصوص للقراءة الواضحة.</p>
+
+            <div id="mini-site-preview" class="mini-site-preview">
+              <div class="mini-nav">
+                <span id="preview-brand">أكاديمية النخبة</span>
+                <span style="font-size:0.75rem;opacity:0.85;">الرئيسية • تواصل</span>
+              </div>
+              <div class="mini-hero">
+                <h4 id="preview-hero-title">جداول الحصص والمذكرات في مكان واحد</h4>
+                <p>نموذج حي لوضوح العناوين والأزرار بالألوان التي اخترتها.</p>
+                <span id="preview-cta" class="mini-btn">احجز مكانك</span>
+              </div>
+              <div class="mini-cards">
+                <div class="mini-subcard"><strong>ميزة 1</strong><br>عرض منظم وسريع</div>
+                <div class="mini-subcard"><strong>ميزة 2</strong><br>تواصل مباشر</div>
+              </div>
+            </div>
+
+            <div id="contrast-status" class="contrast-pill">تباين الألوان ممتاز ومريح للقراءة ✓</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Summary Modal Before Sending -->
+  <div id="summary-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="summary-title">مراجعة ملخص الطلب قبل الإرسال</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="إغلاق">✕</button>
+      </div>
+      <div id="summary-body" style="margin-bottom:1.25rem;"></div>
+      <div style="display:flex;gap:0.75rem;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" data-close-modal>تعديل البيانات</button>
+        <button id="confirm-submit-btn" type="button" class="btn btn-accent">تأكيد وإرسال الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <a href="#order-form" class="floating-order-btn">✨ اطلب الآن</a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 أثر (Athar). خلّي ليك مكان يتشاف</span>
+        <a href="/track">تتبع الطلب</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/order.js"></script>
+</body>
+</html>
