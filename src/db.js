@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { hashPassword } from './security.js';
 
 export function initDatabase(dbPathInput) {
   const dbPath = dbPathInput || process.env.DB_PATH || path.resolve('data/athar.db');
@@ -103,7 +104,21 @@ export function initDatabase(dbPathInput) {
   `);
 
   seedInitialData(db);
+  bootstrapAdminFromEnv(db);
   return db;
+}
+
+function bootstrapAdminFromEnv(db) {
+  const adminCount = db.prepare('SELECT COUNT(*) AS cnt FROM admins').get().cnt;
+  if (adminCount > 0) return;
+
+  const username = String(process.env.ADMIN_USERNAME || '').trim();
+  const password = String(process.env.ADMIN_PASSWORD || '');
+  if (!/^[a-zA-Z0-9_.-]{3,32}$/.test(username) || password.length < 8) return;
+
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO admins (username, password_hash, created_at) VALUES (?, ?, ?)')
+    .run(username, hashPassword(password), now);
 }
 
 function seedInitialData(db) {
